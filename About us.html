@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Al Huda</title>
+<style>
+  /* ===== AlHudaColors — Light ===== */
+  :root {
+    --background: #FDFEFF;        /* Gray50 */
+    --surface: #FFFFFF;           /* Gray0 */
+    --surface-raised: #F2F5F9;    /* Gray100 */
+    --surface-strong: #29374A;    /* Gray800 */
+
+    --content-primary: #1D2939;   /* Gray900 */
+    --content-secondary: #586579; /* Gray600 */
+    --content-muted: #8995A5;     /* Gray400 */
+    --content-on-strong: #FFFFFF; /* Gray0 */
+
+    --accent: #8A641E;            /* Gold600 */
+
+    --border-subtle: #E3E9F0;     /* Gray200 */
+    --border-strong: #29374A;     /* Gray800 */
+
+    --highlight-soft: #FAF4E6;    /* Gold100 */
+    --highlight-strong: #F4E8C9;  /* Gold200 */
+
+    --quran-arabic: #111B29;      /* Gray950 */
+    --quran-translation: #1D2939; /* Gray900 */
+    --quran-sajdah: #BD5944;      /* Terracotta600 */
+  }
+
+  /* ===== AlHudaColors — Dark ===== */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #161E29;        /* Charcoal950 */
+      --surface: #1B2634;           /* Charcoal900 */
+      --surface-raised: #202C3B;    /* Charcoal800 */
+      --surface-strong: #2A3749;    /* Charcoal700 */
+
+      --content-primary: #E9EDF4;   /* Charcoal100 */
+      --content-secondary: #AAB6C6; /* Charcoal300 */
+      --content-muted: #7D899A;     /* Charcoal500 */
+      --content-on-strong: #F4F6FA; /* Charcoal50 */
+
+      --accent: #DDAF52;            /* Gold400 */
+
+      --border-subtle: #354153;     /* Charcoal600 */
+      --border-strong: #DDAF52;     /* Gold400 */
+
+      --highlight-soft: #302719;    /* Gold950 */
+      --highlight-strong: #664F29;  /* Gold800 */
+
+      --quran-arabic: #F5F0E5;      /* Cream50 */
+      --quran-translation: #E9EDF4; /* Charcoal100 */
+      --quran-sajdah: #E58B73;      /* Terracotta400 */
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Bengali', -apple-system, Arial, sans-serif;
+    background: var(--background);
+    color: var(--content-primary);
+    line-height: 1.75;
+    padding: 24px 16px;
+  }
+
+  .about {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Header ---------- */
+  .about-header {
+    background: var(--surface-strong);
+    color: var(--content-on-strong);
+    border-radius: 16px;
+    padding: 34px 30px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .about-header::after {
+    content: "";
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0.35;
+  }
+  .about-header::before {
+    content: "";
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0.18;
+  }
+  .about-header .eyebrow {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .about-header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .about-header .subtitle {
+    font-size: 15px;
+    color: var(--content-on-strong);
+    opacity: 0.8;
+  }
+
+  /* ---------- Greeting ---------- */
+  .salam {
+    background: var(--highlight-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .salam .salam-text {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--content-primary);
+    margin-bottom: 6px;
+  }
+  .salam p {
+    font-size: 14.5px;
+    color: var(--content-secondary);
+  }
+
+  /* ---------- Section card ---------- */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+  }
+  .section h2 {
+    font-size: 13px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+  }
+  .section p {
+    font-size: 15px;
+    color: var(--content-primary);
+    margin-bottom: 12px;
+  }
+  .section p:last-child { margin-bottom: 0; }
+  .section p.secondary { color: var(--content-secondary); }
+
+  /* ---------- Vision highlight ---------- */
+  .vision {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .vision::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 26px;
+    width: 46px; height: 3px;
+    background: var(--accent);
+    border-radius: 0 0 3px 3px;
+  }
+  .vision p {
+    font-size: 15px;
+    color: var(--content-primary);
+  }
+
+  /* ---------- Audience chip ---------- */
+  .audience {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--highlight-soft);
+    color: var(--content-primary);
+    border: 1px solid var(--highlight-strong);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .audience .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--quran-sajdah);
+  }
+
+  /* ---------- Prayer ---------- */
+  .prayer {
+    text-align: center;
+    background: var(--surface-strong);
+    color: var(--content-on-strong);
+    border-radius: 14px;
+    padding: 26px 24px;
+    margin-bottom: 16px;
+  }
+  .prayer .arabic-style {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--quran-arabic);
+    /* dark mode-এ cream, light mode-এ গাঢ় */
+    color: var(--content-on-strong);
+    margin-bottom: 4px;
+  }
+  .prayer .ameen {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ---------- Meta info ---------- */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .meta-item {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .meta-item .label {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--content-muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .meta-item .value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--content-primary);
+  }
+
+  /* ---------- Footer note ---------- */
+  .footer-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--content-muted);
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 16px 12px; }
+    .about-header { padding: 26px 22px; }
+    .about-header h1 { font-size: 27px; }
+    .section, .vision { padding: 20px 18px; }
+    .meta { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="about">
+
+  <!-- Header -->
+  <header class="about-header">
+    <div class="eyebrow">Al Huda</div>
+    <h1>About Us</h1>
+    <div class="subtitle">Read · Understand · Learn the Holy Quran</div>
+  </header>
+
+  <!-- Greeting -->
+  <div class="salam">
+    <div class="salam-text">Assalamu Alaikum.</div>
+    <p>Thank you for your interest in learning about the Al Huda app.</p>
+  </div>
+
+  <!-- Intro -->
+  <section class="section">
+    <h2>Who We Are</h2>
+    <p>Al Huda is a non-profit Islamic app. Its primary purpose is to help people easily read, understand, and learn about the Holy Quran.</p>
+  </section>
+
+  <!-- Content -->
+  <section class="section">
+    <h2>What the App Offers</h2>
+    <p>The app provides the complete original Arabic text of the Holy Quran, along with Bengali and English translations and Tafsir (exegesis). Users can easily study the Quran by selecting either Bengali or English.</p>
+    <p class="secondary">The app is fully accessible offline, allowing users to read the Quran without an internet connection. It also includes useful features such as bookmarks and the ability to save the last reading position for a more convenient reading experience.</p>
+  </section>
+
+  <!-- Vision -->
+  <section class="vision">
+    <h2>Our Vision</h2>
+    <p>Our main goal is to establish an initiative that helps people read and understand the Holy Quran, seeking the pleasure of Allah. In the future, we plan to gradually develop Al Huda into a comprehensive Islamic platform where people from different language backgrounds can access reliable Islamic knowledge and learn about Islam.</p>
+  </section>
+
+  <!-- Audience -->
+  <section class="section">
+    <h2>Who It's For</h2>
+    <span class="audience">
+      <span class="dot"></span>
+      People of all ages interested in reading and understanding the Holy Quran
+    </span>
+  </section>
+
+  <!-- Prayer -->
+  <div class="prayer">
+    <div class="arabic-style">May Allah accept our efforts and grant us success.</div>
+    <div class="ameen">Ameen</div>
+  </div>
+
+  <!-- Meta -->
+  <section class="section">
+    <h2>App Information</h2>
+    <div class="meta">
+      <div class="meta-item">
+        <div class="label">App Name</div>
+        <div class="value">Al Huda</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Developed by</div>
+        <div class="value">Abdullah Al Maruf</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Version</div>
+        <div class="value">1.0.0</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    Al Huda · A non-profit Islamic app
+  </div>
+
+</div>
+</body>
+</html>
